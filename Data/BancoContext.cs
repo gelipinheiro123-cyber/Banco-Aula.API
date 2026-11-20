@@ -11,6 +11,7 @@ public DbSet<cliente> Clientes { get; set; } = null!;
 public DbSet<Agencia> Agencias { get; set; } = null!;
 public DbSet<Conta> Contas { get; set; } = null!;
 public DbSet<Transacao> Transacoes { get; set; } = null!;
+public DbSet<emprestimo> Emprestimos { get; set; } = null!;
 protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
     modelBuilder.Entity<cliente>().Property(c => c.Nome).IsRequired().HasMaxLength(100);

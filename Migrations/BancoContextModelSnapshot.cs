@@ -140,6 +140,33 @@ namespace Banco_Aula.API.Migrations
                     b.ToTable("Clientes");
                 });
 
+            modelBuilder.Entity("emprestimo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Parcelas")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Valor")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.ToTable("Emprestimos");
+                });
+
             modelBuilder.Entity("Conta", b =>
                 {
                     b.HasOne("Agencia", null)
@@ -164,6 +191,17 @@ namespace Banco_Aula.API.Migrations
                         .IsRequired();
 
                     b.Navigation("conta");
+                });
+
+            modelBuilder.Entity("emprestimo", b =>
+                {
+                    b.HasOne("cliente", "Cliente")
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
                 });
 
             modelBuilder.Entity("Agencia", b =>
