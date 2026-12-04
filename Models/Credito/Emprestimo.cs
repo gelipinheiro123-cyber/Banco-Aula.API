@@ -1,13 +1,16 @@
 public class Emprestimo
 {
     public int Id { get; set; }
-    public decimal Valor { get; set; }
-    public int prazo { get; set; }
-    public decimal TaxaJuros { get; set; }
-    public DateTime datasolicitacao { get; set; }
-    public DateTime datavencimento { get; set; }
-    public string Status { get; set; } = "pendente";
-    
-   public Cliente? Cliente { get; set; }
     public int ClienteId { get; set; }
+    public int ContaId { get; set; }
+    public decimal ValorSolicitado { get; set; }
+    public decimal TaxaJurosMensal { get; set; }
+    public int QuantidadeParcelas { get; set; }
+    public string Status { get; set; } = "pendente";
+    public string? MotivoRecusa { get; set; }
+    public DateTime DataSolicitacao { get; set; }
+
+    public Cliente? Cliente { get; set; }
+    public Conta? Conta { get; set; }
+    public List<Parcela> Parcelas { get; set; } = new();
 }

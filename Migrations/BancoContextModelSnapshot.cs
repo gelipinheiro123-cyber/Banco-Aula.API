@@ -40,6 +40,68 @@ namespace Banco_Aula.API.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Agencias");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nome = " Centro",
+                            cidade = "Campo Grande"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Nome = "Moreninha",
+                            cidade = "Campo Grande"
+                        });
+                });
+
+            modelBuilder.Entity("Cliente", b =>
+                {
+                    b.Property<int>("ClienteId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ClienteId"));
+
+                    b.Property<string>("Cidade")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Cpf")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("ClienteId");
+
+                    b.ToTable("clientes");
+
+                    b.HasData(
+                        new
+                        {
+                            ClienteId = 1,
+                            Cidade = "Campo Grande",
+                            Cpf = "11111111111",
+                            Email = "",
+                            Nome = "João Silva"
+                        },
+                        new
+                        {
+                            ClienteId = 2,
+                            Cidade = "Moreninha",
+                            Cpf = "222222222222",
+                            Email = "",
+                            Nome = "Maria Oliveira"
+                        });
                 });
 
             modelBuilder.Entity("Conta", b =>
@@ -82,6 +144,45 @@ namespace Banco_Aula.API.Migrations
                     b.ToTable("Contas");
                 });
 
+            modelBuilder.Entity("Emprestimo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TaxaJuros")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal>("Valor")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<DateTime>("datasolicitacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("datavencimento")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("prazo")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.ToTable("Emprestimos");
+                });
+
             modelBuilder.Entity("Transacao", b =>
                 {
                     b.Property<int>("Id")
@@ -110,71 +211,25 @@ namespace Banco_Aula.API.Migrations
                     b.ToTable("Transacoes");
                 });
 
-            modelBuilder.Entity("cliente", b =>
-                {
-                    b.Property<int>("ClienteId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ClienteId"));
-
-                    b.Property<string>("Cidade")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Cpf")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Nome")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("ClienteId");
-
-                    b.ToTable("Clientes");
-                });
-
-            modelBuilder.Entity("emprestimo", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("ClienteId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("Data")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("Parcelas")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("Valor")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ClienteId");
-
-                    b.ToTable("Emprestimos");
-                });
-
             modelBuilder.Entity("Conta", b =>
                 {
                     b.HasOne("Agencia", null)
                         .WithMany("contas")
                         .HasForeignKey("AgenciaId");
 
-                    b.HasOne("cliente", "Cliente")
+                    b.HasOne("Cliente", "Cliente")
                         .WithMany("Contas")
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+                });
+
+            modelBuilder.Entity("Emprestimo", b =>
+                {
+                    b.HasOne("Cliente", "Cliente")
+                        .WithMany("Emprestimos")
                         .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -193,25 +248,16 @@ namespace Banco_Aula.API.Migrations
                     b.Navigation("conta");
                 });
 
-            modelBuilder.Entity("emprestimo", b =>
-                {
-                    b.HasOne("cliente", "Cliente")
-                        .WithMany()
-                        .HasForeignKey("ClienteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Cliente");
-                });
-
             modelBuilder.Entity("Agencia", b =>
                 {
                     b.Navigation("contas");
                 });
 
-            modelBuilder.Entity("cliente", b =>
+            modelBuilder.Entity("Cliente", b =>
                 {
                     b.Navigation("Contas");
+
+                    b.Navigation("Emprestimos");
                 });
 #pragma warning restore 612, 618
         }
