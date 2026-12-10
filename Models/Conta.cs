@@ -1,12 +1,23 @@
+namespace Banco_Aula.API.Models;
+
+public enum TipoConta
+{
+    Corrente,
+    Poupanca,
+    Salario
+}
+
 public class Conta
 {
     public int Id { get; set; }
     public int ClienteId { get; set; }
-    public string Numero { get; set; } = "";
-    public string Tipo { get; set; } = "corrente";
+    public int AgenciaId { get; set; }
+    public string Numero { get; set; } = string.Empty;
+    public TipoConta Tipo { get; set; }
     public decimal Saldo { get; set; }
     public bool Ativa { get; set; } = true;
+
     public Cliente? Cliente { get; set; }
-    public int AgenciaId { get; set; }
     public Agencia? Agencia { get; set; }
+    public List<Transacao> Transacoes { get; set; } = new();
 }

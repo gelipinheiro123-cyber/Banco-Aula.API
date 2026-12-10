@@ -1,3 +1,6 @@
+using Banco_Aula.API.Models;
+
+namespace Banco_Aula.API.Models.Credito;
 public class Parcela
 {
     public int Id { get; set; }

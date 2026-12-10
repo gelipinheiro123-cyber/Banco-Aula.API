@@ -1,4 +1,4 @@
-using BancoAula.API;
+using BancoAula.API.Data;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 

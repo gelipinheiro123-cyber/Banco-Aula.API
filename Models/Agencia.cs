@@ -1,3 +1,5 @@
+
+namespace Banco_Aula.API.Models;
 public class Agencia
 {
     public int Id{ get; set;}

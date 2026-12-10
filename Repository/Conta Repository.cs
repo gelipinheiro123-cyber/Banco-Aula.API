@@ -1,5 +1,6 @@
-using Microsoft.EntityFrameworkCore;
-using BancoAula.API;                                                                    
+using BancoAula.API.Data;
+using Banco_Aula.API.Models;
+using Microsoft.EntityFrameworkCore;                                                                 
 
 public class ContaRepository
 {
