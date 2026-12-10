@@ -1,3 +1,5 @@
+
+
 namespace Banco_Aula.API.Models;
 
 public enum TipoConta
