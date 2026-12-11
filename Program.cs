@@ -1,4 +1,5 @@
 using BancoAula.API.Data;
+using BancoAula.API.Services;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -10,9 +11,11 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<BancoContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-var app = builder.Build();
+builder.Services.AddScoped<MovimentacaoService>();
 
-if (app.Environment.IsDevelopment())
+var app = builder.Build();
+app.UseMiddleware<BancoAula.API.Middlewares.ExceptionMiddleware>();
+    if  (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
