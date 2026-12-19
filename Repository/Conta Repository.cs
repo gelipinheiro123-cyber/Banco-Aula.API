@@ -27,7 +27,7 @@ public class ContaRepository
             .FirstOrDefault(c => c.Id == id);
     }
 
-    public bool ExisteNumero(string numero)
+    public bool ExisteNumero(int numero)
     {
         return _context.Contas.Any(c => c.Numero == numero);
     }

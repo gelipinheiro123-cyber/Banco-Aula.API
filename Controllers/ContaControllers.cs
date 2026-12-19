@@ -2,12 +2,13 @@ using BancoAula.API.Data;
 using Banco_Aula.API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.AspNetCore.Authorization;
 
 namespace Banco_Aula.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize]
 public class BancoController : ControllerBase
 {
     private readonly BancoContext _context;
